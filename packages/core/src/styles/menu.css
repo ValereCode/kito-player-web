@@ -1,0 +1,151 @@
+/* Settings menu and menu items (also used by the context menu). Adopted lazily. */
+.menu {
+  position: absolute;
+  right: 12px;
+  bottom: calc(var(--kito-controls-height) + 12px);
+  z-index: 8;
+  width: 280px;
+  max-width: calc(100% - 24px);
+  max-height: calc(100% - var(--kito-controls-height) - 24px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 8px 0;
+  border-radius: 12px;
+  background: var(--kito-menu-bg);
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.4);
+  font-size: 14px;
+  transform-origin: bottom right;
+  scrollbar-width: thin;
+}
+
+.menu-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 48px;
+  margin-bottom: 8px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  background: none;
+  color: #fff;
+  font: 500 14px/1 var(--kito-font);
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+}
+
+.mi {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px 0 16px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 400 14px/1.3 var(--kito-font);
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+}
+
+.mi:hover,
+.mi:focus-visible,
+.menu-header:hover,
+.menu-header:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mi .icon,
+.menu-header .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.mi-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mi-value {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: rgba(255, 255, 255, 0.75);
+  white-space: nowrap;
+}
+
+.mi-value .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.mi-check {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.mi-time {
+  color: rgba(255, 255, 255, 0.65);
+  font-variant-numeric: tabular-nums;
+}
+
+.hd {
+  margin-left: 2px;
+  color: var(--kito-accent);
+  font-size: 9px;
+  font-weight: 700;
+  vertical-align: super;
+}
+
+.switch {
+  position: relative;
+  width: 36px;
+  height: 14px;
+  flex: none;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.3);
+  transition: background 0.15s;
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #bdbdbd;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  transition: transform 0.15s, background 0.15s;
+}
+
+[aria-checked='true'] > .switch {
+  background: var(--kito-accent-soft);
+}
+
+[aria-checked='true'] > .switch::after {
+  transform: translateX(18px);
+  background: #fff;
+}
+
+@container kp (max-width: 560px) {
+  .menu {
+    width: 240px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch,
+  .switch::after {
+    transition-duration: 0s;
+  }
+}

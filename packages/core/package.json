@@ -1,0 +1,66 @@
+{
+  "name": "kito-player-web",
+  "version": "0.1.0",
+  "description": "Fast, YouTube-like video player as a framework-agnostic Web Component: adaptive HLS (hls.js light, lazy-loaded), storyboard previews, chapters, captions, keyboard shortcuts, theater mode, gestures.",
+  "license": "MIT",
+  "author": "ValereCode",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./define": {
+      "types": "./dist/types/define.d.ts",
+      "default": "./dist/define.js"
+    },
+    "./qoe": {
+      "types": "./dist/types/qoe/index.d.ts",
+      "default": "./dist/qoe.js"
+    },
+    "./custom-elements.json": "./custom-elements.json",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "./dist/define.js"
+  ],
+  "files": [
+    "dist",
+    "custom-elements.json"
+  ],
+  "customElements": "custom-elements.json",
+  "keywords": [
+    "video",
+    "video-player",
+    "player",
+    "hls",
+    "streaming",
+    "web-component",
+    "custom-element",
+    "youtube-like",
+    "angular"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ValereCode/kito-player-web.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/ValereCode/kito-player-web#readme",
+  "bugs": {
+    "url": "https://github.com/ValereCode/kito-player-web/issues"
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json && npm run cem",
+    "cem": "cem analyze --globs src/element.ts --outdir .",
+    "dev": "vite build --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "hls.js": "~1.7.4"
+  }
+}

@@ -1,0 +1,22 @@
+node_modules/
+dist/
+out-tsc/
+.angular/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+*.tgz
+.tarballs/
+.DS_Store
+Thumbs.db
+
+# local command logs
+.out-*.txt
+
+# generated at build time (published inside the npm package)
+packages/core/custom-elements.json
+
+# never commit Firebase download-token URLs (they open premium videos)
+bench/videos.local.json
+bench/results/

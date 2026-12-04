@@ -1,0 +1,31 @@
+{
+  "name": "@kito-player/angular-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "ng-packagr -p projects/ngx-kito-player/ng-package.json -c projects/ngx-kito-player/tsconfig.lib.prod.json && cd dist/ngx-kito-player && npm pack --pack-destination ..",
+    "build:demo": "ng build demo",
+    "demo": "ng serve demo --port 4310",
+    "demo:prod": "ng build demo && node ../../scripts/serve-static.mjs dist/demo/browser 4311"
+  },
+  "dependencies": {
+    "@angular/common": "20.1.8",
+    "@angular/compiler": "20.1.8",
+    "@angular/core": "20.1.8",
+    "@angular/platform-browser": "20.1.8",
+    "@angular/platform-browser-dynamic": "20.1.8",
+    "@angular/router": "20.1.8",
+    "@videogular/ngx-videogular": "10.0.1",
+    "core-js": "^3.45.0",
+    "kito-player-web": "*",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.8.0",
+    "zone.js": "~0.15.0"
+  },
+  "devDependencies": {
+    "@angular/build": "20.1.6",
+    "@angular/cli": "20.1.6",
+    "@angular/compiler-cli": "20.1.8",
+    "ng-packagr": "20.1.0"
+  }
+}

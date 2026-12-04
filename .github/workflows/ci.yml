@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run size
+      - run: npm run build -w @kito-player/angular-workspace
+      - run: npm run build:demo -w @kito-player/angular-workspace
+      - run: npx publint packages/core
+      # ubuntu-latest already ships Google Chrome: --force reinstalls the current stable instead of failing
+      - run: npx playwright install --with-deps --force chrome
+      - run: npx playwright test

@@ -1,0 +1,39 @@
+{
+  "name": "kito-player-monorepo",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "workspaces": [
+    "packages/core",
+    "packages/angular",
+    "packages/angular/projects/ngx-kito-player",
+    "apps/playground"
+  ],
+  "scripts": {
+    "build": "npm run build -w kito-player-web",
+    "build:angular": "npm run build -w @kito-player/angular-workspace",
+    "test": "npm test -w kito-player-web",
+    "typecheck": "npm run typecheck -w kito-player-web",
+    "size": "node scripts/check-size.mjs",
+    "playground": "npm run dev -w kito-playground",
+    "e2e": "playwright test",
+    "fixtures": "npm --prefix tools/fixtures install && npm --prefix tools/fixtures run generate",
+    "changeset": "changeset",
+    "release": "node scripts/release.mjs"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
+    "@axe-core/playwright": "4.14.1",
+    "@changesets/cli": "3.1.0",
+    "@custom-elements-manifest/analyzer": "0.11.0",
+    "@playwright/test": "1.65.2",
+    "happy-dom": "21.0.4",
+    "publint": "0.3.25",
+    "typescript": "~5.8.3",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

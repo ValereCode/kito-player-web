@@ -1,0 +1,33 @@
+{
+  "name": "ngx-kito-player",
+  "version": "0.1.0",
+  "description": "Angular wrapper (standalone, zoneless-friendly) of Kito Player, a fast YouTube-like video player Web Component.",
+  "license": "MIT",
+  "author": "ValereCode",
+  "keywords": [
+    "angular",
+    "video",
+    "video-player",
+    "hls",
+    "kito-player",
+    "youtube-like"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ValereCode/kito-player-web.git",
+    "directory": "packages/angular/projects/ngx-kito-player"
+  },
+  "homepage": "https://github.com/ValereCode/kito-player-web#readme",
+  "bugs": {
+    "url": "https://github.com/ValereCode/kito-player-web/issues"
+  },
+  "peerDependencies": {
+    "@angular/common": ">=20.1.0",
+    "@angular/core": ">=20.1.0"
+  },
+  "dependencies": {
+    "kito-player-web": "^0.1.0",
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false
+}
