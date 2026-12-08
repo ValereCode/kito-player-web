@@ -29,7 +29,8 @@ export default defineConfig({
     include: ['test/**/*.test.ts'],
     // Worker threads start much faster than forked processes on slow/AV-scanned Windows machines.
     pool: 'threads',
-    maxWorkers: 2,
+    // One worker: on slow Windows machines, two threads starting at once time out ("Timeout waiting for worker").
+    maxWorkers: 1,
     testTimeout: 20_000,
     hookTimeout: 20_000,
   },

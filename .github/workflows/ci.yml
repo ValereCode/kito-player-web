@@ -25,6 +25,7 @@ jobs:
       - run: npm run build -w @kito-player/angular-workspace
       - run: npm run build:demo -w @kito-player/angular-workspace
       - run: npx publint packages/core
+      - run: npm run attw
       # ubuntu-latest already ships Google Chrome: --force reinstalls the current stable instead of failing
       - run: npx playwright install --with-deps --force chrome
       - run: npx playwright test

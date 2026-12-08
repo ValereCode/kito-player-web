@@ -15,6 +15,7 @@
     "test": "npm test -w kito-player-web",
     "typecheck": "npm run typecheck -w kito-player-web",
     "size": "node scripts/check-size.mjs",
+    "attw": "attw --pack packages/core --profile esm-only && attw --pack packages/angular/dist/ngx-kito-player --profile esm-only",
     "playground": "npm run dev -w kito-playground",
     "e2e": "playwright test",
     "fixtures": "npm --prefix tools/fixtures install && npm --prefix tools/fixtures run generate",

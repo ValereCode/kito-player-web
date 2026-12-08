@@ -1,6 +1,7 @@
 {
   "name": "ngx-kito-player",
   "version": "0.1.0",
+  "type": "module",
   "description": "Angular wrapper (standalone, zoneless-friendly) of Kito Player, a fast YouTube-like video player Web Component.",
   "license": "MIT",
   "author": "ValereCode",

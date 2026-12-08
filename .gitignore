@@ -12,7 +12,7 @@ playwright-report/
 Thumbs.db
 
 # local command logs
-.out-*.txt
+.out-*
 
 # generated at build time (published inside the npm package)
 packages/core/custom-elements.json

@@ -53,7 +53,7 @@
     "url": "https://github.com/ValereCode/kito-player-web/issues"
   },
   "scripts": {
-    "build": "vite build && tsc -p tsconfig.build.json && npm run cem",
+    "build": "vite build && tsc -p tsconfig.build.json && node ../../scripts/fix-dts-extensions.mjs dist/types && npm run cem",
     "cem": "cem analyze --globs src/element.ts --outdir .",
     "dev": "vite build --watch",
     "test": "vitest run",

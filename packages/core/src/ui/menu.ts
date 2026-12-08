@@ -3,13 +3,16 @@ import type { MenuPanel, PlayerState } from '../core/state';
 import { formatTime } from '../core/time';
 import { chapterIndexAt } from '../features/cues';
 import { PLAYBACK_RATES } from '../features/keyboard';
-import menuCss from '../styles/menu.css?inline';
+import menuCssText from '../styles/menu.css?inline';
 import type { KitoDictionary } from '../types';
 import { extraIcons } from './icons-extra';
 import { icons as baseIcons } from './icons';
 
-/** Lazily loaded with the settings menu (prefetched when the browser is idle). */
-export { menuCss };
+/**
+ * Lazily loaded with the settings menu (prefetched when the browser is idle).
+ * Typed as a plain string so the emitted .d.ts never references a `?inline` CSS module.
+ */
+export const menuCss: string = menuCssText;
 
 const icons = { ...baseIcons, ...extraIcons };
 type IconName = keyof typeof icons;
